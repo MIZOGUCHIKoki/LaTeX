@@ -1,0 +1,126 @@
+\documentclass[twocolumn]{jlreq}
+\usepackage{luatexja}
+\usepackage{luatexja-fontspec}
+\usepackage[
+    papersize={148truemm, 100truemm},
+    margin=0pt,
+    left=2pt,right=2pt,
+    headheight=25pt,
+    footskip=0pt,
+    headsep=2pt, % ヘッダーと本文の間隔
+    includeheadfoot,
+    showframe=false
+    ]{geometry}
+\usepackage{eso-pic}
+
+\makeatletter
+\def\ps@custom{%
+  % ヘッダーの定義（\hfill で左右に振り分け）
+  \def\@oddhead{\makebox[\textwidth]{\makebox[20pt][l]{Compiled by \LaTeXe}\hfill \Huge 謹賀新年\hfill \makebox[20pt][r]{\includegraphics[keepaspectratio,height=20pt]{qr-code.png}}}}%
+  \let\@evenhead\@oddhead % 偶数ページも同じにする場合
+  % フッターの定義（中央にページ番号）
+  \def\@oddfoot{}%
+  \let\@evenfoot\@oddfoot
+}
+\makeatother
+
+\pagestyle{custom}
+
+\usepackage{xcolor,graphicx}
+\usepackage{listings}
+\setsansjfont[
+    UprightFont = KouzanMouhituFontOTF,
+]{KouzanMouhituFontOTF}
+\setsansfont[
+    UprightFont = KouzanMouhituFontOTF,
+]{KouzanMouhituFontOTF}
+\renewcommand\kanjifamilydefault{\gtdefault}
+\renewcommand\familydefault{\sfdefault}
+\newcommand{\offset}[1]{%
+    \makebox[2em][l]{\tiny #1}%
+    \kern5pt\vrule height 1em depth 0.35em\kern5pt%
+}
+
+\lstset{
+    language={},
+    breaklines=false,
+    breakindent=0pt,
+    basicstyle=\tiny,
+    frame=tb,
+    % keywordstyle={\color{red!70!black}\bfseries\ttfamily},
+    % commentstyle={\color{green!50!black}\ttfamily},
+    % stringstyle={\color{blue}\ttfamily},
+    numbers=none,
+    escapechar=@,
+    xleftmargin=10pt,
+    framexleftmargin=5pt,
+    aboveskip=0pt, belowskip=0pt
+}
+\AddToShipoutPictureBG*{% ※全ページに出す場合は * を消してください
+  \AtPageCenter{% 基準点を「用紙の真ん中」にする
+    \put(0,0){%
+      \makebox(0,0){% 文字の基準点も「文字の真ん中」にする
+        \color{black!10}%
+        \rotatebox[origin=c]{50}{\scalebox{10}{丁未}}%
+      }%
+    }%
+  }%
+}
+
+
+\begin{document}
+\begin{lstlisting}
+; === ELF32 Header (52 bytes: 0x00 - 0x33) ===
+@\offset{0x00}@7F 45 4C 46           ; e_ident[0..3]: 0x7F "ELF"
+@\offset{0x04}@01 01 01 00 00        ; CLASS/DATA/VER=1, ABI=0,0
+@\offset{0x09}@00 00 00 00 00 00 00  ; EI_PAD
+@\offset{0x10}@02 00 03 00           ; e_type=2(EXEC), e_machine=3(386)
+@\offset{0x14}@01 00 00 00           ; e_version=1
+@\offset{0x18}@54 80 04 08           ; e_entry=0x08048054
+@\offset{0x1C}@34 00 00 00           ; e_phoff=52 (0x34)
+@\offset{0x20}@00 00 00 00           ; e_shoff=0
+@\offset{0x24}@00 00 00 00           ; e_flags=0
+@\offset{0x28}@34 00 20 00 01 00     ; eh=52,ph=32,n=1
+@\offset{0x2E}@00 00 00 00 00 00     ; shsz,shn,str=0
+; === Program Header (32 bytes: 0x34 - 0x53) ===
+@\offset{0x34}@01 00 00 00           ; p_type:   1 (PT_LOAD)
+@\offset{0x38}@00 00 00 00           ; p_offset: 0
+@\offset{0x3C}@00 80 04 08           ; p_vaddr:  0x08048000
+@\offset{0x40}@00 80 04 08           ; p_paddr:  0x08048000
+@\offset{0x44}@87 00 00 00           ; p_filesz: 135 (0x87)
+@\offset{0x48}@87 00 00 00           ; p_memsz:  135 (0x87)
+@\offset{0x4C}@05 00 00 00           ; p_flags:  5 (PF_R | PF_X)
+@\offset{0x50}@00 10 00 00           ; p_align:  0x1000
+; === .text (31 bytes: 0x54 - 0x72) ===
+@\offset{0x54}@B8 04 00 00 00        ; mov eax, 4
+@\offset{0x59}@BB 01 00 00 00        ; mov ebx, 1
+@\offset{0x5E}@B9 73 80 04 08        ; mov ecx, 0x08048073
+@\offset{0x63}@BA 14 00 00 00        ; mov edx, 20
+@\offset{0x68}@CD 80                 ; int 0x80
+@\offset{0x6A}@B8 01 00 00 00        ; mov eax, 1
+@\offset{0x6F}@31 DB                 ; xor ebx, ebx
+@\offset{0x71}@CD 80                 ; int 0x80
+; === .rodata (20 bytes: 0x73 - 0x86) ===
+@\offset{0x73}@48 61 70 70           ; "Happ"
+@\offset{0x77}@79 20 4E 65           ; "y Ne"
+@\offset{0x7B}@77 20 59 65           ; "w Ye"
+@\offset{0x7F}@61 72 20 32           ; "ar 2"
+@\offset{0x83}@30 32 37 0A           ; "027\n"
+    \end{lstlisting}
+\newpage
+昨年は大変お世話になりました．
+今年もどうぞよろしくお願いいたします．\par
+``2027 が素数''はあまりにも普通のネタでつまらないので，今年は\underline{手書きで} ELF バイナリを作ってみました．\par
+\vspace{-1ex}\noindent\vspace{-1ex}\rule{\linewidth}{1pt}
+\begin{enumerate}
+    \item 左のファイルを \texttt{main.hex} として保存
+    \item 以下のコマンドを実行して、バイナリファイル \texttt{hand.bin} を生成
+          \begin{lstlisting}[language=bash,basicstyle=\ttfamily\tiny,xleftmargin=0pt,frame=tb,framexleftmargin=0pt]
+hex=$(sed 's/;.*//' main.hex | tr -d ' \t\r\n')
+printf '%b' "$(echo "$hex" | sed 's/../\\x&/g')" > hand.bin
+chmod +x hand.bin
+    \end{lstlisting}
+    \item \texttt{hand.bin} を x86-32 / x86-64 Linuxで実行すると，ターミナルに \texttt{Happy New Year 2027} と表示される
+\end{enumerate}
+
+\end{document}

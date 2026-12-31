@@ -1,0 +1,45 @@
+; === head (1/2): ELF32 Header (52 bytes: 0x00 - 0x33) ===
+7F 45 4C 46             ; 0x00 (4B) e_ident[0..3]: 0x7F "ELF"
+01                      ; 0x04 (1B) EI_CLASS:      1 = 32-bit
+01                      ; 0x05 (1B) EI_DATA:       1 = Little Endian
+01                      ; 0x06 (1B) EI_VERSION:    1 = current
+00                      ; 0x07 (1B) EI_OSABI:      0 = System V
+00                      ; 0x08 (1B) EI_ABIVERSION: 0
+00 00 00 00 00 00 00    ; 0x09 (7B) EI_PAD:        予約ゼロ埋め
+02 00                   ; 0x10 (2B) e_type:        2 = ET_EXEC
+03 00                   ; 0x12 (2B) e_machine:     3 = EM_386
+01 00 00 00             ; 0x14 (4B) e_version:     1
+54 80 04 08             ; 0x18 (4B) e_entry:       0x08048054 (_start)
+34 00 00 00             ; 0x1C (4B) e_phoff:       52 (0x34)
+00 00 00 00             ; 0x20 (4B) e_shoff:       0 (セクションヘッダなし)
+00 00 00 00             ; 0x24 (4B) e_flags:       0
+34 00                   ; 0x28 (2B) e_ehsize:      52 (0x34)
+20 00                   ; 0x2A (2B) e_phentsize:   32 (0x20)
+01 00                   ; 0x2C (2B) e_phnum:       1
+00 00                   ; 0x2E (2B) e_shentsize:   0
+00 00                   ; 0x30 (2B) e_shnum:       0
+00 00                   ; 0x32 (2B) e_shstrndx:    0
+
+; === head (2/2): Program Header (32 bytes: 0x34 - 0x53) ===
+01 00 00 00             ; 0x34 (4B) p_type:        1 = PT_LOAD
+00 00 00 00             ; 0x38 (4B) p_offset:      0
+00 80 04 08             ; 0x3C (4B) p_vaddr:       0x08048000
+00 80 04 08             ; 0x40 (4B) p_paddr:       0x08048000
+87 00 00 00             ; 0x44 (4B) p_filesz:      135 (0x87)
+87 00 00 00             ; 0x48 (4B) p_memsz:       135 (0x87)
+05 00 00 00             ; 0x4C (4B) p_flags:       5 = PF_R | PF_X
+00 10 00 00             ; 0x50 (4B) p_align:       0x1000 (4096)
+
+; === .text (31 bytes: 0x54 - 0x72) ===
+B8 04 00 00 00          ; 0x54 (5B) mov eax, 4           (sys_write)
+BB 01 00 00 00          ; 0x59 (5B) mov ebx, 1           (stdout)
+B9 73 80 04 08          ; 0x5E (5B) mov ecx, 0x08048073  (msg)
+BA 14 00 00 00          ; 0x63 (5B) mov edx, 20          (len = 0x14)
+CD 80                   ; 0x68 (2B) int 0x80
+B8 01 00 00 00          ; 0x6A (5B) mov eax, 1           (sys_exit)
+31 DB                   ; 0x6F (2B) xor ebx, ebx         (status = 0)
+CD 80                   ; 0x71 (2B) int 0x80
+
+; === .rodata (20 bytes: 0x73 - 0x86) ===
+48 61 70 70 79 20 4E 65 77 20 59 65 61 72 20 32  ; 0x73 (16B) "Happy New Year 2"
+30 32 37 0A                                      ; 0x83 ( 4B) "027\n"

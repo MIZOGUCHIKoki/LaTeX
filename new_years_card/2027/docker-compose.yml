@@ -1,0 +1,15 @@
+services:
+  nasm-dev:
+    build: .
+    platform: linux/amd64
+    container_name: nasm-linux
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+    # gdbなどのデバッガをコンテナ内で動かすために必要
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp:unconfined

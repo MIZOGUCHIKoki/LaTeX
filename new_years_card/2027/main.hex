@@ -1,0 +1,13 @@
+; .text (31 bytes)
+B8 04 00 00 00   ; mov eax, 4
+BB 01 00 00 00   ; mov ebx, 1
+B9 80 4A 00 00   ; mov ecx, msg
+BA 14 00 00 00   ; mov edx, 20
+CD 80            ; int 0x80
+B8 01 00 00 00   ; mov eax, 1
+31 DB            ; xor ebx, ebx
+CD 80            ; int 0x80
+
+; .rodata (20 bytes)
+48 61 70 70 79 20 4E 65 77 20 59 65 61 72 20 32 30 32 37 0A
+; Happy New Year 2027\n
